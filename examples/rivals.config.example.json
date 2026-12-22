@@ -1,0 +1,55 @@
+{
+  "_comment": "Copy to ./rivals.json or ~/.config/rivals/config.json, or pass --config <path>. Edit model slugs to match your active subscriptions or OpenRouter account.",
+  "default_posture": "GREEN",
+  "research_command": "",
+  "models": {
+    "gemini_standard": {
+      "providerInstanceId": "openrouter",
+      "model": "google/gemini-4-neon",
+      "family": "gemini",
+      "options": {}
+    },
+    "claude_standard": {
+      "providerInstanceId": "openrouter",
+      "model": "anthropic/claude-opus-5.6",
+      "family": "claude",
+      "options": {}
+    },
+    "claude_hero": {
+      "providerInstanceId": "openrouter",
+      "model": "anthropic/claude-fable-5.2",
+      "family": "claude",
+      "options": {}
+    },
+    "claude_fast": {
+      "providerInstanceId": "openrouter",
+      "model": "anthropic/claude-sonnet-5.6",
+      "family": "claude",
+      "options": {}
+    },
+    "codex_standard": {
+      "providerInstanceId": "openrouter",
+      "model": "openai/gpt-6.2-sol",
+      "family": "codex",
+      "options": {}
+    },
+    "codex_hero": {
+      "providerInstanceId": "openrouter",
+      "model": "openai/gpt-6.3-astra",
+      "family": "codex",
+      "options": {}
+    },
+    "partner_claude": {
+      "providerInstanceId": "openrouter",
+      "model": "anthropic/claude-opus-5.5",
+      "family": "claude",
+      "options": {}
+    }
+  },
+  "cli_commands": {
+    "_comment": "Used only by scripts/run_standalone.py --backend cli. Omit {prompt_file} to send prompt on stdin.",
+    "gemini": ["gemini", "-m", "{model}"],
+    "claude": ["claude", "-p", "--model", "{model}"],
+    "codex": ["codex", "exec", "-m", "{model}", "-"]
+  }
+}
